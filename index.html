@@ -148,9 +148,15 @@
       <button id="faqBtn" class="btn" aria-expanded="false">ดูคำตอบ</button>
       <p id="faqAnswer" class="hidden">ไม่จำเป็นต้องมีรูปแบบตายตัวหรือกดดันตัวเอง แต่การมีสิ่งที่ชอบหรืองานอดิเรกที่ทำแล้วสบายใจมักช่วยให้ชีวิตสมดุลขึ้น</p>
     </section>
+
   </main>
   <footer><p>จัดทำโดยนางสาวอชิรญา อนุชน ม.4/2 เลขที่ 7</p><h1>ขอบคุณค่ะ</h1>        </footer>
   <script>
+  const faqBtn = document.querySelector("#faqBtn");
+    const faqAnswer = document.querySelector("#faqAnswer");
+    faqBtn.addEventListener("click", function () {
+      faqAnswer.classList.toggle("hidden");
+    });
     const sleepBtn = document.querySelector("#sleepBtn");
     const sleepInput = document.querySelector("#sleepHours");
     const sleepResult = document.querySelector("#sleepResult");
