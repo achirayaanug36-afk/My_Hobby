@@ -6,10 +6,10 @@
   <style>
     * { box-sizing: border-box; }
     :root {
-      --bg: #fffaf3;
-      --surface: #ffffff;
-      --ink: #2b2119;
-      --accent: #c2410c;
+      --bg:#fce4ec;
+      --surface: #f9bdbb;
+      --ink: #1a237e;
+      --accent: #b0120a;
     }
     body {
       margin: 0;
@@ -90,7 +90,7 @@
     <nav>
       <a href="#about">แนะนำงานอดิเรกของฉัน</a>
       <a href="#tips">ประโยชน์จากงานอดิเรกของฉัน</a>
-      <a href="#bmi">BMI</a>
+      <a href="#bmi">ตรวจสอบเวลานอน</a>
       <a href="#gallery">ผลงานของฉัน</a>
       <a href="#question">คำถาม</a>
     </nav>
@@ -120,16 +120,27 @@
       </div>
     </section>
     <section id="bmi">
-      <h2>คำนวณ BMI</h2>
-      <p>กรอกน้ำหนักและส่วนสูง แล้วกดปุ่ม</p>
-      <label>น้ำหนัก (กิโลกรัม) <input id="weight" type="number" placeholder="เช่น 50"></label>
-      <label>ส่วนสูง (เซนติเมตร) <input id="height" type="number" placeholder="เช่น 160"></label>
-      <button id="bmiBtn" class="btn">คำนวณ</button>
-      <p id="bmiResult"></p>
+     <h2>ตรวจสอบเวลานอนของคุณ</h2>
+      <p>กรอกจำนวนชั่วโมงที่คุณนอนหลับต่อวัน</p>
+
+      <label>
+       เวลานอน (ชั่วโมง)
+       <input id="sleepHours" type="number" 
+           placeholder="เช่น 7">
+      </label>
+
+     <button id="sleepBtn" class="btn">ตรวจสอบ</button>
+
+     <p id="sleepResult"></p>
     </section>
     <section id="gallery">
-      <h2> ผลงานของฉัน</h2>
-      <img scr="https://github.com/achirayaanug36-afk/MyHobby/blob/969b894b7a9b7520866e0f98d3e02e11784aca65/IMG_0368.jpg" width="400">
+      <h2>ผลงานของฉัน</h2>
+
+      <img
+        src="https://raw.githubusercontent.com/achirayaanug36-afk/MyHobby/969b894b7a9b7520866e0f98d3e02e11784aca65/IMG_0368.jpg"
+        width="400"
+       alt="ผลงานศิลปะของฉัน"
+      >
     </section>
     <section id="question">
       <h2>คำถาม</h2>
@@ -140,25 +151,48 @@
   </main>
   <footer><p>จัดทำโดยนางสาวอชิรญา อนุชน ม.4/2 เลขที่ 7</p><h1>ขอบคุณค่ะ</h1>        </footer>
   <script>
-    const faqBtn = document.querySelector("#faqBtn");
-    const faqAnswer = document.querySelector("#faqAnswer");
-    faqBtn.addEventListener("click", function () {
-      faqAnswer.classList.toggle("hidden");
-    });
-    const themeBtn = document.querySelector("#themeBtn");
-    themeBtn.addEventListener("click", function () {
-      document.body.classList.toggle("dark");
-    });
-    const bmiBtn = document.querySelector("#bmiBtn");
-    const weightInput = document.querySelector("#weight");
-    const heightInput = document.querySelector("#height");
-    const bmiResult = document.querySelector("#bmiResult");
-    bmiBtn.addEventListener("click", function () {
-      const weight = Number(weightInput.value);
-      const height = Number(heightInput.value) / 100;
-      const bmi = weight / (height * height);
-      bmiResult.textContent = "BMI ของคุณคือ " + bmi.toFixed(1);
-    });
+    const sleepBtn = document.querySelector("#sleepBtn");
+    const sleepInput = document.querySelector("#sleepHours");
+    const sleepResult = document.querySelector("#sleepResult");
+
+  sleepBtn.addEventListener("click", function () {
+
+    const hours = Number(sleepInput.value);
+
+    // ตรวจสอบว่าผู้ใช้กรอกข้อมูลหรือไม่
+    if (sleepInput.value.trim() === "") {
+      sleepResult.textContent = "กรุณากรอกเวลานอน";
+    }
+
+    // ตรวจสอบค่าที่ผิดพลาด
+    else if (hours < 0 || hours > 24) {
+      sleepResult.textContent = "Error: กรุณากรอกเวลาระหว่าง 0-24 ชั่วโมง";
+    }
+
+    // กรณีนอนน้อยกว่า 4 ชั่วโมง
+    else if (hours < 6) {
+      sleepResult.textContent =
+        "คุณนอนน้อยเกินไป! ลองเข้านอนให้เป็นเวลา " +
+        "ลดการใช้โทรศัพท์ก่อนนอน หลีกเลี่ยงเครื่องดื่มที่มีคาเฟอีน " +
+        "และสร้างบรรยากาศที่เหมาะกับการนอนหลับ";
+    } 
+
+    // กรณีนอนมากกว่า 8 ชั่วโมง
+    else if (hours > 8) {
+      sleepResult.textContent =
+        "คุณนอนมากเกินไปนะ!!!";
+    }
+
+    // กรณีอื่น ๆ คำนวณเวลานอนใน 1 เดือน
+    else {
+      const monthSleep = hours * 30;
+
+      sleepResult.textContent =
+        "คุณนอนทั้งหมด " + monthSleep +
+        " ชั่วโมงใน 1 เดือน";
+    }
+
+  });
   </script>
 </body>
 </head>
